@@ -276,13 +276,14 @@ main { position: relative; z-index: 1; }
 .ph-side { grid-column: 10 / span 3; grid-row: 2; }
 .ph-back { grid-column: 1 / -1; grid-row: 3; }
 
-#details { padding-top: 120px; padding-bottom: 40px; }
+#details, #print { padding-top: 120px; padding-bottom: 40px; }
 .spec { margin: 0 auto; max-width: 62rem; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--rule-2); }
 .spec > div { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
 .spec dt { font: 500 0.75rem/1.4 var(--mono); color: var(--mute); }
 .spec dd { margin: 0; color: var(--ink-2); font-size: 1rem; line-height: 1.55; text-wrap: pretty; max-width: 40rem; }
 .spec .num { font: 500 1.05rem/1.4 var(--mono); color: var(--ink); }
 .spec-edition dd { color: var(--copper); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
 #order { padding-top: 140px; padding-bottom: 100px; text-align: center; display: grid; justify-items: center; }
 .order-mark { width: 120px; height: auto; color: var(--copper); margin-bottom: 36px; filter: drop-shadow(0 0 32px rgb(209 145 107 / 0.25)); }

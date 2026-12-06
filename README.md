@@ -34,6 +34,9 @@ npm run build      # the static site in dist/
   board and the plates, FreeCAD for the printed case, then `tools/plates.mjs` (the plate art
   as textures, from KiCad's own layer plots) and `tools/assemble.mjs` (glTF-Transform).
 - `public/photos/` are photos of a built unit, prepared with `tools/photos.mjs`.
+- `public/print/` holds the case files that the page offers for download: copies of the STL files
+  and the PrusaSlicer project from `case/shell/` and `case/cap/` in the CAD project. Copy them
+  again after a change to the case.
 
 ## Deploy
 
