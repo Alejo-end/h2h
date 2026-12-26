@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+tools/work
+tools/private
+
+# local only: the model build
+tools/assemble.mjs
+tools/plates.mjs
+tools/model-normals.mjs
+tools/model-small.mjs
