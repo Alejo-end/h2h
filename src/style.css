@@ -74,6 +74,18 @@ h2h-device.ready canvas { opacity: 1; }
 main { position: relative; z-index: 1; }
 
 /* ---- the stage ------------------------------------------------------------- */
+/* ---- the bar: the mark and three links, at the top of the first screen only ---------- */
+.site-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: calc(56px + env(safe-area-inset-top));
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+}
+.head-mark { display: flex; align-items: center; min-height: 44px; color: var(--copper); }
+.head-mark svg { width: 46px; height: auto; }
+.site-head nav { display: flex; gap: 2px; margin-right: -10px; }
+.site-head nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--ink-2); text-decoration: none; font: 500 0.8rem/1 var(--mono); }
+.site-head nav a:hover { color: var(--ink); }
+
 #stage { height: 520svh; }
 .stage-sticky { position: sticky; top: 0; height: 100svh; pointer-events: none; }
 .hero-copy {
@@ -184,7 +196,7 @@ main { position: relative; z-index: 1; }
 .trs-part { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: var(--mute); }
 .trs-role { font-size: 1.02rem; font-weight: 600; color: var(--ink); }
 .trs-call[data-role="v"] .trs-role { color: var(--copper); }
-.trs-pin { font-size: 0.72rem; color: var(--faint); }
+.trs-pin { font-size: 0.72rem; color: var(--mute); }
 .trs-call.swap .trs-role, .trs-call.swap .trs-pin { animation: trs-swap 0.3s ease-out; }
 @keyframes trs-swap { from { opacity: 0; } to { opacity: 1; } }
 .plate { width: 100%; height: auto; display: block; overflow: visible; }
@@ -278,11 +290,11 @@ main { position: relative; z-index: 1; }
 .spare a { color: var(--ink-2); }
 .alt { font: 500 0.78rem/1 var(--mono); color: var(--mute); text-decoration: underline; text-decoration-color: var(--rule-2); }
 .alt:hover { color: var(--ink); }
-.fine { margin: 28px 0 0; color: var(--faint); font: 400 0.72rem/1.5 var(--mono); max-width: 34rem; text-wrap: pretty; }
+.fine { margin: 28px 0 0; color: var(--mute); font: 400 0.72rem/1.5 var(--mono); max-width: 34rem; text-wrap: pretty; }
 
 .foot { display: grid; gap: 14px; padding-top: 28px; padding-bottom: max(48px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
-.foot p { margin: 0; max-width: 46rem; color: var(--faint); font: 400 0.72rem/1.6 var(--mono); text-wrap: pretty; }
-.foot .made { color: var(--mute); }
+.foot p { margin: 0; max-width: 46rem; color: var(--mute); font: 400 0.72rem/1.6 var(--mono); text-wrap: pretty; }
+.foot .made { color: var(--ink-2); }
 /* the maker's mark, small and quiet, the way it sits on the plate; the link text stays muted */
 .maker { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .maker-mark { flex: none; width: 28px; height: 28px; color: var(--copper); }

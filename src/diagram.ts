@@ -96,7 +96,8 @@ export class Diagram {
     const svg = (this.el = document.createElementNS(NS, "svg"));
     svg.setAttribute("viewBox", vb.join(" "));
     svg.setAttribute("class", `plate plate-${this.mode}`);
-    svg.setAttribute("role", "img");
+    // the panic plate holds a pressable cap, so it is a group, not a picture
+    svg.setAttribute("role", this.mode === "panic" ? "group" : "img");
     svg.setAttribute("aria-label", opts.label ?? "The top plate of H2H: MIDI IN and host blue on the left, MIDI OUT and host red on the right, the panic button in the middle");
     const big = `x="${CROP.x - 4}" y="${CROP.y - 4}" width="${CROP.w + 8}" height="${CROP.h + 8}" filterUnits="userSpaceOnUse"`;
     svg.innerHTML = `
