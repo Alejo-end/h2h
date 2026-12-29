@@ -2,7 +2,8 @@
 //
 //   device.progress = 0..1   0 apart, then it goes together layer by layer
 //   device.view = name       turns and frames the device for one section (VIEWS below)
-//   device.shift = 0..1      slides it into the left half (desktop) or the top (phone)
+//   device.shift = 0..1      slides it into the left part (desktop) or the top (phone)
+//   device.room = 0..1       on a desktop, the share of the width left of the words
 //   device.sliders / press   the two switch sliders and the panic button
 //   device.leds = fn         the colour of each light now (the demo in h2h.ts)
 //   at progress 0.80..0.90 ghost cables plug into the four ports (cables.ts); shift fades them
@@ -22,7 +23,7 @@ export const VIEWS: Record<string, View> = {
   hero: { tilt: 0.62, yaw: -0.5, zoom: 1, focus: C },
   top: { tilt: 1.15, yaw: 0, zoom: 1, focus: C },
   face: { tilt: Math.PI / 2, yaw: 0, zoom: 0.92, focus: C },
-  ports: { tilt: 0.32, yaw: 1.2, zoom: 1.05, focus: [14, 3, 19.25] },
+  ports: { tilt: 0.32, yaw: 1.2, zoom: 1, focus: [24, 3, 19.25] },
   cables: { tilt: 0.38, yaw: 0.22, zoom: 1.2, focus: [29.65, 2, 30] },
   trs: { tilt: 0.42, yaw: -Math.PI + 0.75, zoom: 0.86, focus: [33, 3, 16] },
   panic: { tilt: 0.95, yaw: -0.3, zoom: 1.08, focus: [29.65, 7, 19.25] },
@@ -58,6 +59,7 @@ export class H2HDevice extends HTMLElement {
   readonly state = {
     progress: 0,
     shift: 0,
+    room: 0.5,
     view: VIEWS.hero,
     sliders: { cables: 0, trs: 0 },
     press: 0,
@@ -79,6 +81,10 @@ export class H2HDevice extends HTMLElement {
   }
   set shift(v: number) {
     this.state.shift = clamp(v);
+    this.state.dirty = true;
+  }
+  set room(v: number) {
+    this.state.room = clamp(v, 0.25, 0.75);
     this.state.dirty = true;
   }
   set view(name: string) {

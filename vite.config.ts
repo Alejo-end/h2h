@@ -8,7 +8,7 @@ const preloadFont = (): Plugin => ({
   transformIndexHtml: {
     order: "post",
     handler(_html, ctx) {
-      const font = Object.keys(ctx.bundle ?? {}).find((f) => /figtree-latin-wght-normal-.*\.woff2$/.test(f));
+      const font = Object.keys(ctx.bundle ?? {}).find((f) => /HankenGrotesk-Variable-latin-.*\.woff2$/.test(f));
       if (!font) return;
       return [{ tag: "link", attrs: { rel: "preload", href: `${process.env.BASE ?? "/"}${font}`, as: "font", type: "font/woff2", crossorigin: "" }, injectTo: "head" }];
     },

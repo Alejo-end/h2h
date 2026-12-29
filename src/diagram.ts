@@ -68,8 +68,8 @@ const css = (c: Rgb | number[], a = 1) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 
 const lift = (c: Rgb): Rgb => c.map((x) => Math.round(255 * Math.pow(x / 255, 0.55))) as Rgb;
 const mix = (a: Rgb | number[], b: Rgb | number[], k: number): Rgb => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * k) as Rgb;
 const WHITE: Rgb = [255, 255, 255];
-const COPPER: Rgb = [209, 145, 107];
-const WARM: Rgb = [255, 196, 150]; // copper, hot: power on a trace
+const LINE: Rgb = [180, 177, 172]; // the plate lines at rest (--plate-line)
+const WARM: Rgb = [236, 234, 230]; // power on a trace: the lines run bright
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -377,7 +377,7 @@ export class Diagram {
       g.appendChild(e);
       return e;
     };
-    const trail = seg(css(mix(c, COPPER, 0.35), 0.85), 0.6);
+    const trail = seg(css(mix(c, LINE, 0.35), 0.85), 0.6);
     const halo = seg(css(c, 0.75), 1.7, "wide");
     const tail = seg(css(c, 0.5), 0.6);
     const body = seg(css(mix(c, WHITE, 0.25)), 0.6);

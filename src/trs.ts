@@ -34,9 +34,9 @@ const PARTS = [
   { id: "tip", x: at(13.3) },
 ] as const;
 const ROLE = {
-  gnd: { name: "ground", pin: "DIN pin 2" },
+  gnd: { name: "Ground", pin: "DIN pin 2" },
   v: { name: "+V source", pin: "DIN pin 4" },
-  data: { name: "data", pin: "DIN pin 5" },
+  data: { name: "Data", pin: "DIN pin 5" },
 };
 
 export function mountTrs(host: HTMLElement): (t: "a" | "b") => void {
@@ -55,14 +55,14 @@ export function mountTrs(host: HTMLElement): (t: "a" | "b") => void {
     <path class="contact" data-part="ring" d="${band(RING)}" />
     <path class="ins" d="${band(INS2)}" />
     <path class="contact" data-part="tip" d="${TIP}" />
-    ${PARTS.map((p) => `<path class="lead" data-lead="${p.id}" d="M${p.x} ${Y + R + 6}V${H}" /><circle class="lead-dot" data-lead="${p.id}" cx="${p.x}" cy="${Y + R + 6}" r="1.4" />`).join("")}`;
+    ${PARTS.map((p) => `<path class="trs-lead" data-lead="${p.id}" d="M${p.x} ${Y + R + 6}V${H}" /><circle class="lead-dot" data-lead="${p.id}" cx="${p.x}" cy="${Y + R + 6}" r="1.4" />`).join("")}`;
   fig.appendChild(svg);
 
   const calls = document.createElement("div");
   calls.className = "trs-calls";
   calls.innerHTML = PARTS.map(
     (p) => `<div class="trs-call" data-part="${p.id}" style="--x:${((p.x / W) * 100).toFixed(2)}%">
-      <span class="trs-part">${p.id}</span><span class="trs-role"></span><span class="trs-pin"></span></div>`,
+      <span class="trs-part">${p.id[0].toUpperCase() + p.id.slice(1)}</span><span class="trs-role"></span><span class="trs-pin"></span></div>`,
   ).join("");
   fig.appendChild(calls);
   host.appendChild(fig);

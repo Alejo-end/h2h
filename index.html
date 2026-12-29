@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-product="h2h">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>H2H. A MIDI interface for two computers</title>
     <meta name="description" content="H2H connects two computers over USB MIDI and gives both MIDI in and out. Small batch, built by hand." />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#110f0d" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -21,53 +22,65 @@
     <h2h-device aria-hidden="true"></h2h-device>
     <img class="poster" src="photos/top-700.webp" alt="" aria-hidden="true" loading="lazy" />
 
-    <header class="site-head">
-      <a class="head-mark" href="#top" aria-label="H2H, back to the top"><svg viewBox="0 0 12.7 6.25" aria-hidden="true"><use href="#h2h-logo" /></svg></a>
-      <nav aria-label="On this page"><a href="#routing">play</a><a href="#photos">photos</a><a href="#specs">specs</a></nav>
+    <header class="nav">
+      <a class="nav-brand" href="#top" aria-label="H2H, back to the top"><svg viewBox="0 0 12.7 6.25" aria-hidden="true"><use href="#h2h-logo" /></svg></a>
+      <nav class="nav-links" aria-label="On this page"><a href="#routing">Play</a><a href="#photos">Photos</a><a href="#specs">Specs</a></nav>
     </header>
 
     <main>
       <section id="stage" aria-label="H2H">
         <div class="stage-sticky">
           <div class="hero-copy">
-            <p class="eyebrow"><span>Edition of 20</span></p>
             <h1 class="hero-mark"><svg viewBox="0 0 12.7 6.25" aria-hidden="true"><use href="#h2h-logo" /></svg><span class="vh">H2H</span></h1>
             <p class="hero-title">A MIDI interface for two computers.</p>
-            <p class="lede">H2H connects two computers over USB MIDI and gives both MIDI in and out. I built it for norns to sequence Ableton. It works with many other setups.</p>
-            <div class="actions">
-              <a class="cue" href="#features">scroll</a>
-            </div>
+            <p class="lead">H2H connects two computers over USB MIDI and gives both MIDI in and out. Made for norns to sequence Ableton, it works with many other setups.</p>
+            <a class="cue" href="#features">Scroll</a>
           </div>
+          <section class="build" aria-labelledby="build-title">
+            <h2 class="build-title" id="build-title">How it is built</h2>
+            <ol class="build-list">
+              <li data-layer="base">Bottom plate</li>
+              <li data-layer="frame_bottom">Bottom frame</li>
+              <li data-layer="board">Board</li>
+              <li data-layer="bits">Sliders, keys and panic cap</li>
+              <li data-layer="frame_top">Top frame</li>
+              <li data-layer="plate_top">Top plate</li>
+              <li data-layer="screws_top">Top screws</li>
+              <li data-layer="screws_bottom">Bottom screws</li>
+            </ol>
+          </section>
           <p class="note note-on">Ready.</p>
         </div>
       </section>
 
       <section id="features" aria-label="What H2H does">
         <article class="feature" data-view="ports" id="host">
-          <p class="tag"><span class="idx">01</span>host 2 host</p>
+          <div class="feature-card">
           <h2>Two computers</h2>
           <p>Two computers share one MIDI interface. Each sees H2H as a USB MIDI port, <b class="blue">H2H Blue</b> or <b class="red">H2H Red</b>, with no driver. What one plays, the other hears.</p>
           <p>MIDI IN and MIDI OUT are on 3.5 mm jacks, shared by both.</p>
+          </div>
         </article>
 
         <article class="feature" data-view="face" id="routing">
-          <p class="tag"><span class="idx">02</span>routing</p>
+          <div class="feature-card">
           <h2>Play</h2>
           <p>Pick a source and play.</p>
           <div class="demo">
             <div class="seg" role="radiogroup" aria-label="Where the note comes from">
-              <button type="button" role="radio" aria-checked="true" data-source="blue">host blue</button>
-              <button type="button" role="radio" aria-checked="false" data-source="red">host red</button>
-              <button type="button" role="radio" aria-checked="false" data-source="din">midi in</button>
+              <button type="button" role="radio" aria-checked="true" data-source="blue">Host blue</button>
+              <button type="button" role="radio" aria-checked="false" data-source="red">Host red</button>
+              <button type="button" role="radio" aria-checked="false" data-source="din">MIDI IN</button>
             </div>
             <div class="diagram-host" data-diagram="route"></div>
             <div class="keys" aria-label="One octave, C4 to C5"></div>
             <p class="log" aria-live="polite">&nbsp;</p>
           </div>
+          </div>
         </article>
 
         <article class="feature" data-view="cables" id="cables">
-          <p class="tag"><span class="idx">03</span>2 cables / 1 cable</p>
+          <div class="feature-card">
           <h2>No hum</h2>
           <p>Two computers on one audio interface can hum. On <b>2 cables</b>, each side runs from its own computer and the grounds stay apart. On <b>1 cable</b>, one USB port or a phone charger powers both sides.</p>
           <div class="demo">
@@ -77,46 +90,50 @@
                 <button type="button" role="radio" aria-checked="false" data-cables="1">1 cable</button>
               </div>
               <div class="plugs">
-                <label><input type="checkbox" data-plug="blue" checked /> host blue</label>
-                <label><input type="checkbox" data-plug="red" checked /> host red</label>
+                <label class="check"><input type="checkbox" data-plug="blue" checked /> Host blue</label>
+                <label class="check"><input type="checkbox" data-plug="red" checked /> Host red</label>
               </div>
             </div>
             <div class="diagram-host" data-diagram="power"></div>
             <p class="status" aria-live="polite"></p>
           </div>
+          </div>
         </article>
 
         <article class="feature" data-view="trs" id="trs">
-          <p class="tag"><span class="idx">04</span>a trs b</p>
+          <div class="feature-card">
           <h2>Both kinds of TRS</h2>
           <p>MIDI on a 3.5 mm jack comes in two wirings, A and B. A switch sets MIDI OUT, also while it plays. MIDI IN takes both.</p>
           <div class="demo">
             <div class="seg" role="radiogroup" aria-label="The MIDI OUT type switch">
-              <button type="button" role="radio" aria-checked="true" data-trs="a">type a</button>
-              <button type="button" role="radio" aria-checked="false" data-trs="b">type b</button>
+              <button type="button" role="radio" aria-checked="true" data-trs="a">Type A</button>
+              <button type="button" role="radio" aria-checked="false" data-trs="b">Type B</button>
             </div>
             <div class="trs-host"></div>
+          </div>
           </div>
         </article>
 
         <article class="feature" data-view="panic" id="panic">
-          <p class="tag"><span class="idx">05</span>panic</p>
+          <div class="feature-card">
           <h2>Panic</h2>
           <p>One press ends stuck notes on both computers and MIDI OUT.</p>
           <div class="demo demo-panic">
             <div class="diagram-host" data-diagram="panic"></div>
             <div class="panic-row">
-              <button type="button" class="btn btn-ghost panic-btn">Press panic</button>
+              <button type="button" class="btn btn-secondary panic-btn">Press panic</button>
               <p class="status" aria-live="polite">The red light holds white.</p>
             </div>
+          </div>
           </div>
         </article>
 
         <article class="feature" data-view="lights" id="lights">
-          <p class="tag"><span class="idx">06</span>lights</p>
+          <div class="feature-card">
           <h2>Lights</h2>
           <p>One light per module, under a window in the top plate. Press a row to see it.</p>
           <ul class="legend" id="legend"></ul>
+          </div>
         </article>
       </section>
 
@@ -125,12 +142,12 @@
           <h2 id="photos-title">Photos</h2>
         </header>
         <div class="gallery">
-          <figure class="ph-top"><img src="photos/top.webp" srcset="photos/top-700.webp 700w, photos/top.webp 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="1400" height="866" alt="The top plate of H2H. Black printed frame, copper maze, the H2H logo, the panic button and the labels midi in, midi out, host blue and host red." loading="lazy" /><figcaption>top plate</figcaption></figure>
-          <figure class="ph-bottom"><img src="photos/bottom.webp" srcset="photos/bottom-700.webp 700w, photos/bottom.webp 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="1400" height="916" alt="The bottom plate. Copper maze around a ring with a frog, four round feet." loading="lazy" /><figcaption>bottom plate</figcaption></figure>
-          <figure class="ph-angle"><img src="photos/angle.webp" srcset="photos/angle-700.webp 700w, photos/angle.webp 1400w" sizes="(min-width: 960px) 38vw, 100vw" width="1400" height="961" alt="H2H seen from a corner. The top plate, one long side with a switch slider and one end." loading="lazy" /><figcaption>from a corner</figcaption></figure>
-          <figure class="ph-edge"><img src="photos/edge.webp" srcset="photos/edge-700.webp 657w, photos/edge.webp 1314w" sizes="(min-width: 960px) 22vw, 48vw" width="1314" height="1400" alt="H2H on its edge. A switch slider on top, a TRS jack and a USB-C port on the end." loading="lazy" /><figcaption>on its edge</figcaption></figure>
-          <figure class="ph-end-a"><img src="photos/end-a.webp" srcset="photos/end-a-700.webp 173w, photos/end-a.webp 347w" sizes="(min-width: 960px) 7vw, 13vw" width="347" height="1400" alt="One end of H2H. TRS jack, USB-C port and a switch slider above." loading="lazy" /><figcaption>one end</figcaption></figure>
-          <figure class="ph-end-b"><img src="photos/end-b.webp" srcset="photos/end-b-700.webp 179w, photos/end-b.webp 358w" sizes="(min-width: 960px) 7vw, 13vw" width="358" height="1400" alt="The other end of H2H, with the second switch slider above." loading="lazy" /><figcaption>other end</figcaption></figure>
+          <figure class="ph-top"><img src="photos/top.webp" srcset="photos/top-700.webp 700w, photos/top.webp 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="1400" height="866" alt="The top plate of H2H. Black printed frame, copper maze, the H2H logo, the panic button and the labels midi in, midi out, host blue and host red." loading="lazy" /><figcaption>Top plate</figcaption></figure>
+          <figure class="ph-bottom"><img src="photos/bottom.webp" srcset="photos/bottom-700.webp 700w, photos/bottom.webp 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="1400" height="916" alt="The bottom plate. Copper maze around a ring with a frog, four round feet." loading="lazy" /><figcaption>Bottom plate</figcaption></figure>
+          <figure class="ph-angle"><img src="photos/angle.webp" srcset="photos/angle-700.webp 700w, photos/angle.webp 1400w" sizes="(min-width: 960px) 38vw, 100vw" width="1400" height="961" alt="H2H seen from a corner. The top plate, one long side with a switch slider and one end." loading="lazy" /><figcaption>From a corner</figcaption></figure>
+          <figure class="ph-edge"><img src="photos/edge.webp" srcset="photos/edge-700.webp 657w, photos/edge.webp 1314w" sizes="(min-width: 960px) 22vw, 48vw" width="1314" height="1400" alt="H2H on its edge. A switch slider on top, a TRS jack and a USB-C port on the end." loading="lazy" /><figcaption>On its edge</figcaption></figure>
+          <figure class="ph-end-a"><img src="photos/end-a.webp" srcset="photos/end-a-700.webp 173w, photos/end-a.webp 347w" sizes="(min-width: 960px) 7vw, 13vw" width="347" height="1400" alt="One end of H2H. TRS jack, USB-C port and a switch slider above." loading="lazy" /><figcaption>One end</figcaption></figure>
+          <figure class="ph-end-b"><img src="photos/end-b.webp" srcset="photos/end-b-700.webp 179w, photos/end-b.webp 358w" sizes="(min-width: 960px) 7vw, 13vw" width="358" height="1400" alt="The other end of H2H, with the second switch slider above." loading="lazy" /><figcaption>Other end</figcaption></figure>
         </div>
       </section>
 
@@ -148,18 +165,18 @@
               <div><dt>On stage</dt><dd>A slow port never holds up the others and the clock stays steady. Cables can come and go while it plays. If a side stalls, it restarts by itself.</dd></div>
               <div><dt>Tested</dt><dd>Between a Mac and norns, over USB and over TRS. Every message arrived.</dd></div>
               <div><dt>Build</dt><dd>Two circuit boards as the top and bottom plates, black and bare copper, in a printed frame. The copper darkens with handling, so each unit ages differently.</dd></div>
-              <div><dt>Made</dt><dd>Circuit, firmware and case, designed and built end to end by Alejandro.</dd></div>
-              <div class="spec-edition"><dt>Edition</dt><dd>Edition: 20, numbered by hand on the bottom plate.</dd></div>
+              <div><dt>Made</dt><dd>Circuit, firmware and case, designed and built end to end.</dd></div>
+              <div class="spec-edition"><dt>Edition</dt><dd>20, numbered by hand on the bottom plate.</dd></div>
             </dl>
           </details>
           <details class="sg">
             <summary><h3>Print the case</h3></summary>
             <dl class="spec">
-            <div><dt>Frames</dt><dd>One of each. Print them outer face down, with support from the bed under the ledge that each plate rests on.<span class="downloads"><a class="btn btn-sm btn-ghost" href="print/frame-top.stl" download>frame-top.stl</a> <a class="btn btn-sm btn-ghost" href="print/frame-bottom.stl" download>frame-bottom.stl</a></span></dd></div>
-            <div><dt>Panic cap</dt><dd>One. 0.1 mm layers, solid.<span class="downloads"><a class="btn btn-sm btn-ghost" href="print/panic-cap.stl" download>panic-cap.stl</a></span></dd></div>
-            <div><dt>Sliders</dt><dd>Two, one for each switch.<span class="downloads"><a class="btn btn-sm btn-ghost" href="print/slider.stl" download>slider.stl</a></span></dd></div>
-            <div><dt>Keys</dt><dd>Four. They line the two frames up.<span class="downloads"><a class="btn btn-sm btn-ghost" href="print/key.stl" download>key.stl</a></span></dd></div>
-            <div><dt>All parts</dt><dd>The nine parts on one bed, with the settings of each part, for PrusaSlicer. About 40 minutes and 13 g of PLA.<span class="downloads"><a class="btn btn-sm btn-ghost" href="print/h2h-case-v5.3mf" download>h2h-case-v5.3mf</a></span></dd></div>
+            <div><dt>Frames</dt><dd>One of each. Print them outer face down, with support from the bed under the ledge that each plate rests on.<span class="downloads"><a class="btn btn-small btn-secondary" href="print/frame-top.stl" download>frame-top.stl</a> <a class="btn btn-small btn-secondary" href="print/frame-bottom.stl" download>frame-bottom.stl</a></span></dd></div>
+            <div><dt>Panic cap</dt><dd>One. 0.1 mm layers, solid.<span class="downloads"><a class="btn btn-small btn-secondary" href="print/panic-cap.stl" download>panic-cap.stl</a></span></dd></div>
+            <div><dt>Sliders</dt><dd>Two, one for each switch.<span class="downloads"><a class="btn btn-small btn-secondary" href="print/slider.stl" download>slider.stl</a></span></dd></div>
+            <div><dt>Keys</dt><dd>Four. They line the two frames up.<span class="downloads"><a class="btn btn-small btn-secondary" href="print/key.stl" download>key.stl</a></span></dd></div>
+            <div><dt>All parts</dt><dd>The nine parts on one bed, with the settings of each part, for PrusaSlicer. About 40 minutes and 13 g of PLA.<span class="downloads"><a class="btn btn-small btn-secondary" href="print/h2h-case-v5.3mf" download>h2h-case-v5.3mf</a></span></dd></div>
             <div><dt>Printed case</dt><dd>The plates and the eight screw heads sit 1.6 mm inside the frame on both faces.</dd></div>
           
             </dl>
@@ -170,15 +187,15 @@
       <section id="order" class="wide" aria-labelledby="order-title">
         <svg class="order-mark" viewBox="0 0 12.7 6.25" aria-hidden="true"><use href="#h2h-logo" /></svg>
         <h2 id="order-title">Have one?</h2>
-        <p class="order-lede">Update the firmware and test every port from the browser. Chrome or Edge, on a computer.</p>
-        <p class="order-actions"><a class="btn btn-lg" href="https://alejo-end.github.io/h2h-update/">Update and test</a></p>
-        <p class="spare">H2H is not a product. There are a few spares. If you want one, <a data-issue href="https://github.com/Alejo-end/h2h/issues/new?template=ask.yml">ask on GitHub</a>.</p>
+        <p class="lead">Update the firmware and test every port from the browser. Chrome or Edge, on a computer.</p>
+        <p class="order-actions"><a class="btn btn-primary" href="https://alejo-end.github.io/h2h-update/">Update and test</a></p>
+        <p class="spare">H2H is not a product. There are a few spares. If you want one, <a class="link" data-issue href="https://github.com/Alejo-end/h2h/issues/new?template=ask.yml">ask on GitHub</a>.</p>
       </section>
 
-      <footer class="foot wide">
-        <p>Board in KiCad, case in FreeCAD. Page built with three.js, GSAP and Lenis, set in Figtree. Built with Claude Code.</p>
+      <footer class="foot">
+        <p>Board in KiCad, case in FreeCAD. Page built with three.js, GSAP and Lenis, set in Hanken Grotesk and Geist Mono. Built with Claude Code.</p>
         <!-- the maker's mark: the ADL monogram from the bottom plate of H2H, inline, links to the portfolio -->
-        <p class="made"><a class="maker" href="https://alejandrodeleon.space" rel="author"><svg class="maker-mark" viewBox="-0.090 -0.090 2.400 2.400" width="28" height="28" role="img" aria-label="ADL monogram" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="0.250,1.570 0.670,0.570 1.090,1.570 0.250,1.570" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 1.060,0.950 1.060,0.950 1.125,0.954 1.189,0.967 1.251,0.988 1.310,1.017 1.364,1.053 1.414,1.096 1.457,1.146 1.493,1.200 1.522,1.259 1.543,1.321 1.556,1.385 1.560,1.450 1.556,1.515 1.543,1.579 1.522,1.641 1.493,1.700 1.457,1.754 1.414,1.804 1.364,1.847 1.310,1.883 1.251,1.912 1.189,1.933 1.125,1.946 1.060,1.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="1.370,0.270 1.370,1.270 1.970,1.270" vector-effect="non-scaling-stroke"/><polyline points="1.920,0.000 1.940,0.001 1.959,0.003 1.979,0.006 1.998,0.010 2.016,0.016 2.035,0.023 2.053,0.031 2.070,0.040 2.087,0.051 2.103,0.062 2.118,0.074 2.132,0.088 2.146,0.102 2.158,0.117 2.169,0.133 2.180,0.150 2.189,0.167 2.197,0.185 2.204,0.204 2.210,0.222 2.214,0.241 2.217,0.261 2.219,0.280 2.220,0.300 2.220,1.920 2.219,1.940 2.217,1.959 2.214,1.979 2.210,1.998 2.204,2.016 2.197,2.035 2.189,2.053 2.180,2.070 2.169,2.087 2.158,2.103 2.146,2.118 2.132,2.132 2.118,2.146 2.103,2.158 2.087,2.169 2.070,2.180 2.053,2.189 2.035,2.197 2.016,2.204 1.998,2.210 1.979,2.214 1.959,2.217 1.940,2.219 1.920,2.220 0.300,2.220 0.280,2.219 0.261,2.217 0.241,2.214 0.222,2.210 0.204,2.204 0.185,2.197 0.167,2.189 0.150,2.180 0.133,2.169 0.117,2.158 0.102,2.146 0.088,2.132 0.074,2.118 0.062,2.103 0.051,2.087 0.040,2.070 0.031,2.053 0.023,2.035 0.016,2.016 0.010,1.998 0.006,1.979 0.003,1.959 0.001,1.940 0.000,1.920 0.000,0.300 0.001,0.280 0.003,0.261 0.006,0.241 0.010,0.222 0.016,0.204 0.023,0.185 0.031,0.167 0.040,0.150 0.051,0.133 0.062,0.117 0.074,0.102 0.088,0.088 0.102,0.074 0.117,0.062 0.133,0.051 0.150,0.040 0.167,0.031 0.185,0.023 0.204,0.016 0.222,0.010 0.241,0.006 0.261,0.003 0.280,0.001 0.300,0.000 1.920,0.000" vector-effect="non-scaling-stroke"/></svg><span>Made by Alejandro?</span></a></p>
+        <a class="maker" href="https://alejandrodeleon.space" rel="author"><svg class="maker-mark" viewBox="-0.090 -0.090 2.400 2.400" width="28" height="28" role="img" aria-label="ADL monogram" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="0.250,1.570 0.670,0.570 1.090,1.570 0.250,1.570" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 1.060,0.950 1.060,0.950 1.125,0.954 1.189,0.967 1.251,0.988 1.310,1.017 1.364,1.053 1.414,1.096 1.457,1.146 1.493,1.200 1.522,1.259 1.543,1.321 1.556,1.385 1.560,1.450 1.556,1.515 1.543,1.579 1.522,1.641 1.493,1.700 1.457,1.754 1.414,1.804 1.364,1.847 1.310,1.883 1.251,1.912 1.189,1.933 1.125,1.946 1.060,1.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="1.370,0.270 1.370,1.270 1.970,1.270" vector-effect="non-scaling-stroke"/><polyline points="1.920,0.000 1.940,0.001 1.959,0.003 1.979,0.006 1.998,0.010 2.016,0.016 2.035,0.023 2.053,0.031 2.070,0.040 2.087,0.051 2.103,0.062 2.118,0.074 2.132,0.088 2.146,0.102 2.158,0.117 2.169,0.133 2.180,0.150 2.189,0.167 2.197,0.185 2.204,0.204 2.210,0.222 2.214,0.241 2.217,0.261 2.219,0.280 2.220,0.300 2.220,1.920 2.219,1.940 2.217,1.959 2.214,1.979 2.210,1.998 2.204,2.016 2.197,2.035 2.189,2.053 2.180,2.070 2.169,2.087 2.158,2.103 2.146,2.118 2.132,2.132 2.118,2.146 2.103,2.158 2.087,2.169 2.070,2.180 2.053,2.189 2.035,2.197 2.016,2.204 1.998,2.210 1.979,2.214 1.959,2.217 1.940,2.219 1.920,2.220 0.300,2.220 0.280,2.219 0.261,2.217 0.241,2.214 0.222,2.210 0.204,2.204 0.185,2.197 0.167,2.189 0.150,2.180 0.133,2.169 0.117,2.158 0.102,2.146 0.088,2.132 0.074,2.118 0.062,2.103 0.051,2.087 0.040,2.070 0.031,2.053 0.023,2.035 0.016,2.016 0.010,1.998 0.006,1.979 0.003,1.959 0.001,1.940 0.000,1.920 0.000,0.300 0.001,0.280 0.003,0.261 0.006,0.241 0.010,0.222 0.016,0.204 0.023,0.185 0.031,0.167 0.040,0.150 0.051,0.133 0.062,0.117 0.074,0.102 0.088,0.088 0.102,0.074 0.117,0.062 0.133,0.051 0.150,0.040 0.167,0.031 0.185,0.023 0.204,0.016 0.222,0.010 0.241,0.006 0.261,0.003 0.280,0.001 0.300,0.000 1.920,0.000" vector-effect="non-scaling-stroke"/></svg><span>Made by Alejandro?</span></a>
       </footer>
     </main>
 

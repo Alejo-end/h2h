@@ -10,7 +10,7 @@ const L = 59.3;
 const USB = { y: 4.22, z: 26, face: 1.45 };
 const JACK = { y: 3.59, z: 8, face: 2.5 };
 
-const COPPER = new THREE.Color(0xd1916b);
+const BODY = new THREE.Color(0x9a9ca8); // a neutral grey, the page has no warm accent
 const PALE = new THREE.Color(0xf4eee8);
 
 const vert = /* glsl */ `
@@ -49,8 +49,8 @@ function ghost(fade: boolean) {
     vertexShader: vert,
     fragmentShader: frag,
     uniforms: {
-      uBody: { value: COPPER.clone() },
-      uRim: { value: PALE.clone().lerp(COPPER, 0.3) },
+      uBody: { value: BODY.clone() },
+      uRim: { value: PALE.clone().lerp(BODY, 0.3) },
       uOpacity: { value: 0 },
       uFade: { value: fade ? 1 : 0 },
     },

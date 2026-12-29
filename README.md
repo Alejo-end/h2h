@@ -21,4 +21,4 @@ npm run build      # the static site in dist/
 Copyright Alejandro de León. All rights reserved.
 
 The case files in `public/print/` are offered on the page for owners to print their own case.
-The page is set in Figtree (SIL Open Font License 1.1).
+The page is set in Hanken Grotesk and Geist Mono (SIL Open Font License 1.1), from the design book in `src/design/`.

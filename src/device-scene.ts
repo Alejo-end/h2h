@@ -12,10 +12,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Rgb, Side } from "./h2h";
 import { GhostCables } from "./cables";
 import { VIEWS, clamp, pixelRatio, type H2HDevice, type View } from "./h2h-device";
+import { ORDER, P_ASM, layerWindow, type Layer } from "./assembly";
 
 const BELOW = ["screws_bottom"] as const;
-const ABOVE = ["frame_bottom", "board", "bits", "frame_top", "plate_top", "screws_top"] as const;
-type Layer = (typeof BELOW)[number] | (typeof ABOVE)[number] | "base";
+const ABOVE = ORDER.filter((l) => l !== "screws_bottom");
 
 function layerOf(name: string): Layer {
   if (/^Screw_bottom/.test(name)) return "screws_bottom";
@@ -38,7 +38,6 @@ const PRESS = 0.45; // mm the panic cap goes down
 const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const land = (t: number) => 1 - Math.pow(1 - easeInOut(t), 1.6);
-const P_ASM: [number, number] = [0.04, 0.7];
 const P_TURN: [number, number] = [0.55, 0.92];
 
 const nextTask = () => new Promise<void>((r) => setTimeout(r, 0));
@@ -116,7 +115,7 @@ export class DeviceScene {
     this.scene.environmentIntensity = 0.7;
     const key = (this.key = new THREE.DirectionalLight(0xfff1e2, 2.6));
     key.position.set(-160, 260, 220);
-    const rim = new THREE.DirectionalLight(0xffc9a8, 1.5);
+    const rim = new THREE.DirectionalLight(0xe4e6f2, 1.5);
     rim.position.set(240, 60, -260);
     const fill = new THREE.HemisphereLight(0xa8a29a, 0x080808, 0.4);
     this.scene.add(key, rim, fill, this.pivot);
@@ -213,9 +212,9 @@ export class DeviceScene {
     };
     const offset = offsets(GAP), offsetPortrait = offsets(GAP_PORTRAIT);
     // together: one layer at a time, from the bottom plate up, then the screws underneath
-    const seq: Layer[] = [...ABOVE, ...BELOW].filter((l) => byLayer.has(l));
+    const seq: Layer[] = ORDER.filter((l) => byLayer.has(l));
     const windows = new Map<Layer, [number, number]>();
-    seq.forEach((l, k) => windows.set(l, [k / seq.length, Math.min(1, (k + 1.35) / seq.length)]));
+    seq.forEach((l, k) => windows.set(l, layerWindow(k, seq.length)));
     let i = 0;
     for (const p of this.byName.values()) {
       const seed = Math.sin(++i * 12.9898) * 43758.5453;
@@ -379,10 +378,12 @@ export class DeviceScene {
 
     // camera: fit the stack, then come in by the view's zoom
     const vFov = THREE.MathUtils.degToRad(this.camera.fov);
-    // beside the words (desktop) the device fits in the left half of the screen
-    const fitAspect = this.camera.aspect * (this.portrait ? 1 : 1 - 0.5 * this.shiftNow);
+    // beside the words (desktop) the device fits in the part of the screen left of them
+    const free = 1 - (1 - st.room) * this.shiftNow;
+    const fitAspect = this.camera.aspect * (this.portrait ? 1 : free);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * fitAspect);
-    const room = this.portrait ? 1.12 : 1.22;
+    // beside the words on a desktop, a little more air, so the device never runs under them
+    const room = this.portrait ? 1.12 : 1.22 + 0.3 * this.shiftNow;
     // a phone shows the whole device above the words: half the zoom
     const zoom = 1 + (v.zoom - 1) * turn * (this.portrait ? 0.5 : 1);
     // a tall screen: the device as wide as the screen, and a stack apart a little under half as
@@ -399,7 +400,7 @@ export class DeviceScene {
     const h = this.renderer.domElement.height;
     const heroRoom = 1 - easeInOut(clamp(asm * 1.5));
     const s = this.shiftNow;
-    const offX = this.portrait ? 0 : w * 0.25 * s - w * 0.14 * heroRoom * (1 - s);
+    const offX = this.portrait ? 0 : w * ((1 - free) / 2) - w * 0.14 * heroRoom * (1 - s);
     const offY = this.portrait ? h * 0.17 * heroRoom * (1 - s) + h * 0.27 * s : 0;
     if (Math.abs(offX) > 0.5 || Math.abs(offY) > 0.5) this.camera.setViewOffset(w, h, offX, offY, w, h);
     else this.camera.clearViewOffset();

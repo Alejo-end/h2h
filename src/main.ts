@@ -1,4 +1,6 @@
-import "@fontsource-variable/figtree";
+import "./design/fonts.css";
+import "./design/tokens.css";
+import "./design/components.css";
 import "./style.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +11,7 @@ import { h2h, COLORS, type Side, type Source } from "./h2h";
 import { Diagram } from "./diagram";
 import { mountTrs } from "./trs";
 import { orderHref, ISSUE_URL } from "./config";
+import { ORDER, assembly, layerWindow } from "./assembly";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -68,21 +71,48 @@ if (reduce) {
     onUpdate: (st) => {
       device.progress = st.progress;
       plugIn(st.progress > 0.9);
+      buildList(st.progress);
     },
   });
   const tl = gsap.timeline({ scrollTrigger: { trigger: "#stage", start: "top top", end: "bottom bottom", scrub: true } });
   tl.to(".hero-copy", { autoAlpha: 0, y: -24, duration: 0.07, ease: "power1.in" }, 0.03)
+    .fromTo(".build", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.04 }, 0.08)
+    .to(".build", { autoAlpha: 0, y: -16, duration: 0.05, ease: "power1.in" }, 0.72)
     .fromTo(".note-on", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.05 }, 0.8)
     .to(".note-on", { autoAlpha: 0, duration: 0.04 }, 0.96)
     .set({}, {}, 1);
 }
-// the sections: the device moves aside (desktop) or up (phone)
-ScrollTrigger.create({
-  trigger: "#features",
-  start: "top bottom",
-  end: "top 30%",
-  onUpdate: (st) => (device.shift = st.progress),
-});
+// the parts list beside the build: a row is "now" while its layer moves and "done" once it
+// has landed, on the same timing as the scene (src/assembly.ts)
+function buildList(p: number) {
+  const asm = assembly(p);
+  for (const r of $$("[data-layer]")) {
+    const i = ORDER.indexOf(r.dataset.layer as (typeof ORDER)[number]);
+    const [lo, hi] = i < 0 ? [0, 0] : layerWindow(i, ORDER.length);
+    const done = i < 0 ? asm > 0 : asm >= hi - 0.01;
+    const now = !done && (i < 0 || asm >= lo);
+    r.dataset.state = done ? "done" : now ? "now" : "";
+  }
+}
+// without motion the device is built from the start, so every row is in ink
+buildList(reduce ? 1 : 0);
+
+// the sections: the device moves aside (desktop) or up (phone), and is there before the
+// first heading reaches the middle of the screen. Without motion it starts there, so the
+// words of the first screen never sit on it.
+if (reduce) device.shift = 1;
+else
+  ScrollTrigger.create({
+    trigger: "#features",
+    start: "top bottom",
+    end: "top 55%",
+    onUpdate: (st) => (device.shift = st.progress),
+  });
+// on a desktop the device keeps the space left of the words
+const measureRoom = () =>
+  (device.room = desktop.matches ? $("#features .feature-card").getBoundingClientRect().left / innerWidth : 0.5);
+measureRoom();
+addEventListener("resize", measureRoom);
 // past the sections, it fades for the photos
 ScrollTrigger.create({
   trigger: "#photos",
