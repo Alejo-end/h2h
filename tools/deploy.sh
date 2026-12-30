@@ -1,7 +1,6 @@
 #!/bin/bash
-# Builds the site for https://alejo-end.github.io/h2h/ and publishes dist/ on the gh-pages
-# branch, which GitHub Pages serves. (tools/pages.yml.disabled is the same as a GitHub
-# Actions workflow: move it to .github/workflows/pages.yml once the token may push workflows.)
+# Builds the site for https://alejo-end.github.io/h2h/ and publishes dist/ as one commit on the
+# gh-pages branch, which GitHub Pages serves.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BASE=/h2h/ npm run build

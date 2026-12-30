@@ -248,7 +248,7 @@ export class DeviceScene {
     obj.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      // the normals are in the model (tools/model-normals.mjs)
+      // the normals are stored in the model file
       if (/^Screw/.test(name)) mesh.material = steel;
       else if (/^(Frame_|Slider_|Key_|Panic_cap|Standoff_)/.test(name)) mesh.material = pla;
       else if (/^LED_/.test(name)) {
