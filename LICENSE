@@ -1,0 +1,18 @@
+H2H website and design files
+Copyright Alejandro de León
+
+This repository holds two kinds of work under two licenses.
+
+Code: GNU General Public License v3.0 (GPL-3.0-only)
+  The site source and scripts: src/, tools/, index.html and the build
+  configuration. The full text is in LICENSE-CODE.
+
+Hardware: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0)
+  The case and device files: public/print/ and public/model/.
+  The full text is at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Not covered by either license
+  The H2H name and logo, the product photos in public/photos/ and the page
+  text stay all rights reserved. The fonts in src/design/fonts/ keep their
+  own SIL Open Font License 1.1 (see the OFL files next to them).
