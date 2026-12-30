@@ -1,7 +1,15 @@
 {
-  "name": "h2h-site",
+  "name": "h2h",
   "private": true,
   "version": "0.1.0",
+  "description": "Website for H2H, a MIDI interface that connects two computers.",
+  "homepage": "https://alejo-end.github.io/h2h/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alejo-end/h2h.git"
+  },
+  "license": "GPL-3.0-only",
+  "author": "Alejandro de León",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

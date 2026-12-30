@@ -1,10 +1,22 @@
+# dependencies and build output
 node_modules
 dist
+
+# OS and editor files
 .DS_Store
-tools/work
-tools/private
+Thumbs.db
+.vscode
+.idea
+*.swp
+
+# logs and local settings
+*.log
+.env
+.env.*
 
 # local only: the model build
+tools/work
+tools/private
 tools/assemble.mjs
 tools/plates.mjs
 tools/model-normals.mjs
