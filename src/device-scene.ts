@@ -8,11 +8,11 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Rgb, Side } from "./h2h";
 import { GhostCables } from "./cables";
 import { VIEWS, clamp, pixelRatio, type H2HDevice, type View } from "./h2h-device";
 import { ORDER, P_ASM, layerWindow, type Layer } from "./assembly";
+import { studio } from "./studio";
 
 const BELOW = ["screws_bottom"] as const;
 const ABOVE = ORDER.filter((l) => l !== "screws_bottom");
@@ -100,25 +100,15 @@ export class DeviceScene {
     // throws without WebGL: h2h-device.ts then shows the photo
     const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }));
     renderer.setPixelRatio(pixelRatio());
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x000000, 0);
     // reading back each shader's log stalls the page while the GPU compiles; only in dev
     renderer.debug.checkShaderErrors = import.meta.env.DEV;
   }
 
   /** The lights, the room, and the frame loop. */
   private start() {
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.7;
-    const key = (this.key = new THREE.DirectionalLight(0xfff1e2, 2.6));
-    key.position.set(-160, 260, 220);
-    const rim = new THREE.DirectionalLight(0xe4e6f2, 1.5);
-    rim.position.set(240, 60, -260);
-    const fill = new THREE.HemisphereLight(0xa8a29a, 0x080808, 0.4);
-    this.scene.add(key, rim, fill, this.pivot);
+    // the renderer's tone and the light, shared with the 3D monogram (src/studio.ts)
+    this.key = studio(this.renderer, this.scene).key;
+    this.scene.add(this.pivot);
     this.pivot.add(this.model);
 
     const el = this.el;
