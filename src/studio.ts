@@ -2,9 +2,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 // The light H2H is shown in: a filmic tone, a soft room for the reflections, a warm key from the
-// front left, a cool rim from behind and a dim fill from the sky. The device (src/device-scene.ts)
-// and the 3D monogram (src/adl-egg.ts) both use it. The lights only have a direction, so the size
-// of the scene does not matter.
+// front left, a cool rim from behind and a dim fill from the sky, for the device
+// (src/device-scene.ts). The lights only have a direction, so the size of the scene does not matter.
 export function studio(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;

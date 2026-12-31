@@ -16,10 +16,10 @@ const preloadFont = (): Plugin => ({
   },
 });
 
-// The monogram in the bar, drawn from the same points as the 3D one (src/adl-egg.ts)
+// The monogram at the top left of the bar, fitted to the pixel grid (src/adl-mark.ts)
 const adlMark = (): Plugin => ({
   name: "adl-mark",
-  transformIndexHtml: (html) => html.replace("<!--adl-mark-->", adlSvg("adl-svg", 24)),
+  transformIndexHtml: (html) => html.replace("<!--adl-mark-->", adlSvg()),
 });
 
 // BASE is the path the site is served from: "/" locally, "/h2h/" on GitHub Pages (set by
@@ -31,8 +31,8 @@ export default defineConfig({
     target: "es2022",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 700,
-    // three.js and the light are a chunk of their own, loaded after the page (src/h2h-device.ts) and
-    // shared with the 3D monogram (src/adl-egg.ts)
+    // three.js and the light are a chunk of their own, loaded after the page (src/h2h-device.ts);
+    // three.js is shared with the 3D monogram (src/adl-egg.ts)
     rollupOptions: { output: { manualChunks: (id) => (/node_modules\/three\/build\/|RoomEnvironment\.js$|src\/studio\.ts$/.test(id) ? "three" : undefined) } },
   },
 });

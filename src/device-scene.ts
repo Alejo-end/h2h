@@ -106,7 +106,7 @@ export class DeviceScene {
 
   /** The lights, the room, and the frame loop. */
   private start() {
-    // the renderer's tone and the light, shared with the 3D monogram (src/studio.ts)
+    // the renderer's tone and the light (src/studio.ts)
     this.key = studio(this.renderer, this.scene).key;
     this.scene.add(this.pivot);
     this.pivot.add(this.model);

@@ -2,6 +2,7 @@ import "./design/fonts.css";
 import "./design/tokens.css";
 import "./design/components.css";
 import "./style.css";
+import "./adl.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -12,6 +13,7 @@ import { Diagram } from "./diagram";
 import { mountTrs } from "./trs";
 import { orderHref, ISSUE_URL } from "./config";
 import { ORDER, assembly, layerWindow } from "./assembly";
+import { adlPress } from "./adl-press";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -51,28 +53,8 @@ if (lenis) {
 }
 
 // ---- the monogram in the bar ---------------------------------------------
-// Four presses within two seconds open it in 3D. The code loads only then.
-const adl = $(".adl");
-let presses: number[] = [];
-let adlOpen = false;
-const press = () => {
-  const now = performance.now();
-  presses = presses.filter((t) => now - t < 2000);
-  presses.push(now);
-  if (presses.length < 4 || adlOpen) return;
-  presses = [];
-  adlOpen = true;
-  const closed = () => (adlOpen = false);
-  import("./adl-egg")
-    .then((m) => m.openEgg(adl, { lock: () => lenis?.stop(), unlock: () => lenis?.start(), closed }) || closed())
-    .catch(closed);
-};
-adl.addEventListener("click", press);
-adl.addEventListener("keydown", (e) => {
-  if ((e.key !== "Enter" && e.key !== " ") || e.repeat) return;
-  e.preventDefault();
-  press();
-});
+// Four quick presses open it in 3D (src/adl-press.ts). The code loads only then.
+adlPress($(".adl"), { lock: () => lenis?.stop(), unlock: () => lenis?.start() });
 
 // ---- the stage: apart, together, plugged in ------------------------------
 let on = false;
