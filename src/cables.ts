@@ -10,8 +10,8 @@ const L = 59.3;
 const USB = { y: 4.22, z: 26, face: 1.45 };
 const JACK = { y: 3.59, z: 8, face: 2.5 };
 
-const BODY = new THREE.Color(0x9a9ca8); // a neutral grey, the page has no warm accent
-const PALE = new THREE.Color(0xf4eee8);
+const BODY = new THREE.Color(0x9e9e9e); // neutral greys: a drawing, not the product
+const PALE = new THREE.Color(0xefefef);
 
 const vert = /* glsl */ `
   varying vec3 vN;

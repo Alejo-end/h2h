@@ -1,23 +1,20 @@
 /* H2H on the design book (src/design). Book tokens and components first; this file only lays
    out the page. The page is dark only (index.html sets data-theme="dark"), like the black
-   case it shows, and takes the H2H accent from the book (data-product="h2h"). The product
-   keeps its own colours in the 3D model and the photos. */
+   case it shows, and monochrome like the book. The product keeps its own colours in the 3D
+   model, the photos and its lights (the light list and the light in the plate drawings). */
 
 /* ---- local tokens: not in the book yet (see the proposals in the redesign notes) ------ */
 :root {
   /* the plate: product art drawn on a black panel, like the solder mask */
-  --plate-bg: oklch(14.0% 0.005 80);
-  --plate-ink: oklch(91.9% 0.008 80);
-  --plate-line: oklch(76.4% 0.008 80);
-  --plate-win: oklch(30.0% 0.005 80);
+  --plate-bg: oklch(14.0% 0.000 0);
+  --plate-ink: oklch(91.9% 0.000 0);
+  --plate-line: oklch(76.4% 0.000 0);
+  --plate-win: oklch(30.0% 0.000 0);
   /* the piano keys: a real object */
-  --key-white: oklch(96.5% 0.005 80);
-  --key-white-2: oklch(88.0% 0.005 80);
-  --key-black: oklch(20.5% 0.005 80);
-  --key-label: oklch(52.2% 0.008 80);
-  /* the two module colours, only where a word names a module */
-  --host-blue: oklch(72.0% 0.140 265);
-  --host-red: oklch(70.0% 0.160 25);
+  --key-white: oklch(96.5% 0.000 0);
+  --key-white-2: oklch(88.0% 0.000 0);
+  --key-black: oklch(20.5% 0.000 0);
+  --key-label: oklch(44.0% 0.000 0);
   /* a cut out product photo resting on the page */
   --photo-shadow: drop-shadow(0 24px 32px oklch(0% 0 0 / 0.6));
 }
@@ -25,8 +22,6 @@
 html { background: var(--bg); }
 body { min-height: 100svh; overflow-x: clip; }
 b { font-weight: var(--w-strong); color: var(--ink); }
-b.blue { color: var(--host-blue); }
-b.red { color: var(--host-red); }
 a { color: var(--accent-ink); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
 /* ---- the device: one fixed canvas behind the page (the large viewport height, so a

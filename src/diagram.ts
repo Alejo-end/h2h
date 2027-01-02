@@ -68,8 +68,8 @@ const css = (c: Rgb | number[], a = 1) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 
 const lift = (c: Rgb): Rgb => c.map((x) => Math.round(255 * Math.pow(x / 255, 0.55))) as Rgb;
 const mix = (a: Rgb | number[], b: Rgb | number[], k: number): Rgb => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * k) as Rgb;
 const WHITE: Rgb = [255, 255, 255];
-const LINE: Rgb = [180, 177, 172]; // the plate lines at rest (--plate-line)
-const WARM: Rgb = [236, 234, 230]; // power on a trace: the lines run bright
+const LINE: Rgb = [178, 178, 178]; // the plate lines at rest (--plate-line)
+const POWER: Rgb = [234, 234, 234]; // power on a trace: the lines run bright
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -111,7 +111,7 @@ export class Diagram {
           <rect x="${CROP.x}" y="${CROP.y}" width="${CROP.w}" height="${CROP.h}" fill="url(#${id}-fade)" />
         </mask>
         ${(["blue", "red"] as Side[]).map((s) => `<radialGradient id="${id}-led-${s}"><stop offset="0" stop-color="#000" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>`).join("")}
-        <radialGradient id="${id}-cap" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="#303035" /><stop offset="0.65" stop-color="#111114" /><stop offset="1" stop-color="#050506" /></radialGradient>
+        <radialGradient id="${id}-cap" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="#303030" /><stop offset="0.65" stop-color="#111111" /><stop offset="1" stop-color="#050505" /></radialGradient>
       </defs>
       <image class="maze" x="${CROP.x}" y="${CROP.y}" width="${CROP.w}" height="${CROP.h}" mask="url(#${id}-mask)" preserveAspectRatio="none" />
       <g class="copper">
@@ -208,7 +208,7 @@ export class Diagram {
     if (this.mode === "power") {
       // a cable going in brings power along its trace
       for (const s of ["blue", "red"] as Side[]) {
-        if (h2h.plugged[s] && !this.was[s]) void this.run(s === "blue" ? "blueIn" : "redIn", WARM, { speed: 0.05 });
+        if (h2h.plugged[s] && !this.was[s]) void this.run(s === "blue" ? "blueIn" : "redIn", POWER, { speed: 0.05 });
         this.was[s] = h2h.plugged[s];
       }
       this.flow();
@@ -225,8 +225,8 @@ export class Diagram {
       const tick = () => {
         const both = h2h.plugged.blue && h2h.plugged.red;
         const from: Side = both ? (k++ % 2 ? "red" : "blue") : h2h.plugged.blue ? "blue" : "red";
-        if (from === "blue") void this.chain(["blueDiagIn", "hubBlBr", "redDiagOut"], WARM, 0.03);
-        else void this.chain(["redDiagIn", "hubBrBl", "blueDiagOut"], WARM, 0.03);
+        if (from === "blue") void this.chain(["blueDiagIn", "hubBlBr", "redDiagOut"], POWER, 0.03);
+        else void this.chain(["redDiagIn", "hubBrBl", "blueDiagOut"], POWER, 0.03);
       };
       tick();
       this.flowTimer = window.setInterval(tick, 1400);
